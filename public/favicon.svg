@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>promptGampang</title>
+  <rect width="64" height="64" rx="16" fill="#121211"/>
+  <path d="M20 50V16h13.5C41 16 46 20.6 46 27.6S41 39.2 33.5 39.2H27.4V50z M27.4 22.6v10h5.7c3.6 0 5.6-1.9 5.6-5s-2-5-5.6-5z" fill="#d4ff3f" fill-rule="evenodd"/>
+  <circle cx="47" cy="47" r="4" fill="#d4ff3f"/>
+</svg>

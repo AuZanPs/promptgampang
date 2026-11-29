@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Every colour, font, radius and display size in the
+ * storefront comes from here, so the palette stays small and deliberate.
+ * Contrast (on paper #f3f0e8): ink 16.5:1, muted 6.6:1, danger 5.7:1,
+ * success 5.8:1, warn 6.2:1, line-strong 3.5:1 (input borders).
+ * Volt is a fill colour only: always ink text on it (16.2:1), never volt text.
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #f3f0e8;
+  --color-paper-raised: #fbfaf6;
+  --color-paper-sunk: #e8e4d8;
+  --color-ink: #121211;
+  --color-ink-soft: #2b2b28;
+  --color-muted: #57544c;
+  --color-rule: #d9d4c7;
+  --color-line-strong: #857f71;
+  --color-volt: #d4ff3f;
+  --color-volt-deep: #c2f01c;
+  --color-danger: #b3261e;
+  --color-danger-soft: #f9e6e3;
+  --color-success: #1c6a39;
+  --color-success-soft: #e1efe3;
+  --color-warn: #7f4d00;
+  --color-warn-soft: #f6ead2;
+
+  --font-sans:
+    'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-panel: 0.875rem;
+  --radius-card: 1.25rem;
+
+  --text-display: clamp(2.875rem, 1.4rem + 6.6vw, 7.25rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.045em;
+  --text-headline: clamp(2rem, 1.35rem + 2.8vw, 3.75rem);
+  --text-headline--line-height: 0.98;
+  --text-headline--letter-spacing: -0.035em;
+  --text-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.025em;
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-progress: progress 1.2s var(--ease-snap) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+@utility page-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  dialog::backdrop {
+    background-color: color-mix(in oklab, var(--color-ink) 48%, transparent);
+    backdrop-filter: blur(3px);
+  }
+
+  progress {
+    appearance: none;
+    height: 0.5rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--color-paper-sunk);
+  }
+
+  progress::-webkit-progress-bar {
+    background-color: var(--color-paper-sunk);
+  }
+
+  progress::-webkit-progress-value {
+    background-color: var(--color-ink);
+    border-radius: 9999px;
+    transition: width 120ms linear;
+  }
+
+  progress::-moz-progress-bar {
+    background-color: var(--color-ink);
+    border-radius: 9999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

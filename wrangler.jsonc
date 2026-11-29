@@ -1,0 +1,38 @@
+// promptGampang: one Worker serves the storefront and the API.
+// Before the first deploy: create the D1 database and R2 bucket (see README) and
+// paste the database_id below.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "promptgampang",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/webhooks/*", "/dl/*", "/health"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "promptgampang",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "promptgampang-files" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "APP_URL": "http://localhost:5173",
+    // Sandbox while testing. Production is https://api.mayar.id/hl/v2
+    "MAYAR_API_BASE": "https://api.mayar.io/hl/v2",
+    "DOWNLOAD_TTL_SECONDS": "300",
+    "EMAIL_FROM": "promptGampang <hello@example.com>"
+  },
+  // Secrets (wrangler secret put NAME), see .dev.vars.example:
+  // BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MAYAR_API_KEY,
+  // MAYAR_WEBHOOK_PATH_SECRET, DOWNLOAD_SIGNING_SECRET, RESEND_API_KEY, ADMIN_EMAILS
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 }
+  }
+}

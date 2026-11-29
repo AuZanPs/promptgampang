@@ -132,7 +132,11 @@ export const admin = new Hono<AppBindings>()
         .insert(products)
         .values({ id, ...parsed.data })
     } catch (err) {
-      if (String(err).includes('UNIQUE')) {
+      if (
+        `${String(err)} ${String((err as { cause?: unknown }).cause)}`.includes(
+          'UNIQUE',
+        )
+      ) {
         return c.json({ error: 'slug_taken' }, 409)
       }
       throw err
@@ -172,7 +176,11 @@ export const admin = new Hono<AppBindings>()
         .returning({ id: products.id })
       if (!updated.length) return c.json({ error: 'not_found' }, 404)
     } catch (err) {
-      if (String(err).includes('UNIQUE')) {
+      if (
+        `${String(err)} ${String((err as { cause?: unknown }).cause)}`.includes(
+          'UNIQUE',
+        )
+      ) {
         return c.json({ error: 'slug_taken' }, 409)
       }
       throw err

@@ -7,12 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "**",
-      "!public",
-      "!worker-configuration.d.ts",
-      "!migrations"
-    ]
+    "includes": ["**", "!public", "!worker-configuration.d.ts", "!migrations"]
   },
   "formatter": {
     "enabled": true,

@@ -33,7 +33,9 @@ export const requireAdmin = createMiddleware<AppBindings>(async (c, next) => {
 })
 
 /** Reads the signed-in user set by requireUser. */
-export function currentUser(c: { get(key: 'user'): AppBindings['Variables']['user'] }) {
+export function currentUser(c: {
+  get(key: 'user'): AppBindings['Variables']['user']
+}) {
   const user = c.get('user')
   if (!user) throw new Error('currentUser() used without requireUser')
   return user

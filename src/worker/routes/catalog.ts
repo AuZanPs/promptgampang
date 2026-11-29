@@ -69,7 +69,10 @@ export const catalog = new Hono<AppBindings>()
     if (!row) return c.json({ error: 'not_found' }, 404)
 
     const files = await db
-      .select({ fileName: productFiles.fileName, sizeBytes: productFiles.sizeBytes })
+      .select({
+        fileName: productFiles.fileName,
+        sizeBytes: productFiles.sizeBytes,
+      })
       .from(productFiles)
       .where(eq(productFiles.productId, row.id))
     c.header('Cache-Control', 'public, max-age=60')

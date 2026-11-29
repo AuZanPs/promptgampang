@@ -13,7 +13,9 @@ const tones: Record<Tone, string> = {
 
 const icons: Record<Tone, ReactNode> = {
   info: <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" />,
-  success: <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0" />,
+  success: (
+    <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+  ),
   error: <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />,
   warn: <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />,
 }
@@ -73,7 +75,9 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h2 className="text-xl font-semibold tracking-tight text-balance">{title}</h2>
+      <h2 className="text-xl font-semibold tracking-tight text-balance">
+        {title}
+      </h2>
       {children && (
         <div className="mt-2 max-w-md text-muted text-pretty">{children}</div>
       )}

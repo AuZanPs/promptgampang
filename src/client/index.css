@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /*
  * Design tokens. Every colour, font, radius and display size in the
@@ -27,11 +27,11 @@
   --color-warn-soft: #f6ead2;
 
   --font-sans:
-    'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono:
-    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-panel: 0.875rem;
   --radius-card: 1.25rem;
@@ -160,6 +160,7 @@
     border-radius: 9999px;
   }
 
+  /* biome-ignore-start lint/complexity/noImportantStyles: reduced motion must override every animation */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -170,4 +171,5 @@
       scroll-behavior: auto !important;
     }
   }
+  /* biome-ignore-end lint/complexity/noImportantStyles: reduced motion block ends */
 }

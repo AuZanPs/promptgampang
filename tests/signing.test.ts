@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { safeEqual, signDownload, verifyDownload } from '../src/worker/lib/signing'
+import {
+  safeEqual,
+  signDownload,
+  verifyDownload,
+} from '../src/worker/lib/signing'
 
 const SECRET = 'download-secret'
 
@@ -11,13 +15,22 @@ describe('download tokens', () => {
   })
 
   it('rejects expired, tampered and wrong-key tokens', async () => {
-    const token = await signDownload(SECRET, { fileId: 'f1', userId: 'u1', exp: 100 })
+    const token = await signDownload(SECRET, {
+      fileId: 'f1',
+      userId: 'u1',
+      exp: 100,
+    })
     expect(await verifyDownload(SECRET, token, 101)).toBeNull()
 
-    const fresh = await signDownload(SECRET, { fileId: 'f1', userId: 'u1', exp: 2_000_000_000 })
+    const fresh = await signDownload(SECRET, {
+      fileId: 'f1',
+      userId: 'u1',
+      exp: 2_000_000_000,
+    })
     const [payload, sig] = fresh.split('.') as [string, string]
-    const forged = btoa(JSON.stringify({ fileId: 'f2', userId: 'u1', exp: 2_000_000_000 }))
-      .replace(/=+$/, '')
+    const forged = btoa(
+      JSON.stringify({ fileId: 'f2', userId: 'u1', exp: 2_000_000_000 }),
+    ).replace(/=+$/, '')
     expect(await verifyDownload(SECRET, `${forged}.${sig}`)).toBeNull()
     expect(await verifyDownload('other-secret', fresh)).toBeNull()
     expect(await verifyDownload(SECRET, `${payload}`)).toBeNull()

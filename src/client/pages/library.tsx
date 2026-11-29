@@ -80,7 +80,10 @@ function useOrderPolling(orderId: string | null, onPaid: () => void) {
         }
       } catch (err) {
         if (controller.signal.aborted || isAbortError(err)) return
-        if (err instanceof ApiError && (err.status === 404 || err.status === 401)) {
+        if (
+          err instanceof ApiError &&
+          (err.status === 404 || err.status === 401)
+        ) {
           setPhase({ kind: 'missing' })
           return
         }
@@ -141,8 +144,9 @@ function OrderBanner({
         </div>
       )
     case 'paid': {
-      const title = items?.find((i) => i.productId === phase.order.productId)
-        ?.title
+      const title = items?.find(
+        (i) => i.productId === phase.order.productId,
+      )?.title
       return (
         <Notice tone="success" title="Payment confirmed." action={dismiss}>
           {title ? (
@@ -165,7 +169,11 @@ function OrderBanner({
       )
     case 'failed':
       return (
-        <Notice tone="error" title="The payment did not go through." action={dismiss}>
+        <Notice
+          tone="error"
+          title="The payment did not go through."
+          action={dismiss}
+        >
           You were not charged for this order. You can try again from the
           product page.
         </Notice>
@@ -181,13 +189,17 @@ function OrderBanner({
             </Button>
           }
         >
-          The payment provider has not confirmed yet. If you paid, your
-          purchase will appear here within a few minutes.
+          The payment provider has not confirmed yet. If you paid, your purchase
+          will appear here within a few minutes.
         </Notice>
       )
     case 'missing':
       return (
-        <Notice tone="warn" title="We could not find that order." action={dismiss}>
+        <Notice
+          tone="warn"
+          title="We could not find that order."
+          action={dismiss}
+        >
           It may belong to another account. Your purchases are listed below.
         </Notice>
       )
@@ -328,7 +340,9 @@ function FileList({ files }: { files: OwnedFile[] }) {
                 <Archive aria-hidden="true" className="size-4" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-medium">{file.fileName}</span>
+                <span className="block truncate font-medium">
+                  {file.fileName}
+                </span>
                 <span className="block text-sm text-muted tabular-nums">
                   {formatBytes(file.sizeBytes)}
                 </span>
@@ -386,7 +400,9 @@ function LibraryEntry({ item }: { item: LibraryItem }) {
         </header>
 
         <div className="mt-6 flex flex-col gap-5">
-          {item.promptBody && <PromptPanel item={item} body={item.promptBody} />}
+          {item.promptBody && (
+            <PromptPanel item={item} body={item.promptBody} />
+          )}
           {item.kind === 'pack' && <FileList files={item.files} />}
           {item.kind === 'prompt' && !item.promptBody && (
             <p className="text-sm text-muted">
@@ -403,7 +419,10 @@ function LibrarySkeleton() {
   return (
     <LoadingRegion label="Loading your library" className="flex flex-col gap-4">
       {['a', 'b', 'c'].map((key) => (
-        <div key={key} className="rounded-card border border-rule bg-paper-raised p-7">
+        <div
+          key={key}
+          className="rounded-card border border-rule bg-paper-raised p-7"
+        >
           <Skeleton className="h-6 w-20 rounded-full" />
           <Skeleton className="mt-5 h-7 w-2/3" />
           <Skeleton className="mt-2 h-4 w-32" />
@@ -457,13 +476,13 @@ function LibraryContent({ userId }: { userId: string }) {
         <div>
           <p className="eyebrow">Yours to keep</p>
           <h1 className="mt-3 text-headline font-semibold">
-            Your{' '}
-            <span className="font-serif font-normal italic">library</span>
+            Your <span className="font-serif font-normal italic">library</span>
           </h1>
         </div>
         {items && items.length > 0 && (
           <p className="text-muted">
-            {pluralize(counts.prompt, 'prompt')} and {pluralize(counts.pack, 'pack')}
+            {pluralize(counts.prompt, 'prompt')} and{' '}
+            {pluralize(counts.pack, 'pack')}
           </p>
         )}
       </header>

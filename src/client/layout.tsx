@@ -337,7 +337,12 @@ export function Layout() {
       </a>
       <NavigationProgress />
       <Header />
-      <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 outline-none">
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className="flex-1 outline-none"
+      >
         <Outlet />
       </main>
       <Footer />

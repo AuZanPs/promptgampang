@@ -109,7 +109,9 @@ function Hero() {
             Prompt
           </span>
         </div>
-        <p className="mt-8 text-title font-semibold">Scroll-Stopping Captions</p>
+        <p className="mt-8 text-title font-semibold">
+          Scroll-Stopping Captions
+        </p>
         <dl className="mt-6 divide-y divide-rule border-y border-rule text-sm">
           {SPEC.map((row) => (
             <div key={row.term} className="flex justify-between gap-4 py-2.5">
@@ -165,8 +167,7 @@ function Categories() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="categories-title" className="text-headline font-semibold">
-          Shop by{' '}
-          <span className="font-serif font-normal italic">the job</span>
+          Shop by <span className="font-serif font-normal italic">the job</span>
         </h2>
         <Link
           to="/browse"
@@ -296,8 +297,7 @@ function Faq() {
     >
       <div>
         <h2 id="faq-title" className="text-headline font-semibold">
-          Good{' '}
-          <span className="font-serif font-normal italic">questions</span>
+          Good <span className="font-serif font-normal italic">questions</span>
         </h2>
         <p className="mt-4 max-w-sm text-muted">
           The short answers. If something is still unclear, the product page

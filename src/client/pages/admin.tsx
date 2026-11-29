@@ -26,10 +26,10 @@ import {
   ProductStatusBadge,
 } from '../components/kind-badge'
 import {
-  ApiError,
   type AdminFile,
   type AdminProduct,
   type AdminStats,
+  ApiError,
   api,
   CATEGORY_IDS,
   type Category,
@@ -79,7 +79,10 @@ const productSchema = z.object({
     .string()
     .min(3, 'Use at least 3 characters.')
     .max(80, 'Keep it under 80 characters.')
-    .regex(SLUG_RE, 'Use lowercase letters and numbers, with hyphens between words.'),
+    .regex(
+      SLUG_RE,
+      'Use lowercase letters and numbers, with hyphens between words.',
+    ),
   kind: z.enum(PRODUCT_KINDS),
   category: z.enum(CATEGORY_IDS),
   title: z
@@ -92,13 +95,19 @@ const productSchema = z.object({
     .max(LIMITS.summary, `Keep it under ${LIMITS.summary} characters.`),
   description: z
     .string()
-    .max(LIMITS.description, `Keep it under ${formatCount(LIMITS.description)} characters.`),
+    .max(
+      LIMITS.description,
+      `Keep it under ${formatCount(LIMITS.description)} characters.`,
+    ),
   previewText: z
     .string()
     .max(LIMITS.previewText, `Keep it under ${LIMITS.previewText} characters.`),
   promptBody: z
     .string()
-    .max(LIMITS.promptBody, `Keep it under ${formatCount(LIMITS.promptBody)} characters.`)
+    .max(
+      LIMITS.promptBody,
+      `Keep it under ${formatCount(LIMITS.promptBody)} characters.`,
+    )
     .nullable(),
   priceIdr: z
     .number({ error: 'Enter a price in rupiah.' })
@@ -276,7 +285,8 @@ function StatsGrid({ stats }: { stats: Resource<AdminStats> }) {
   )
 }
 
-const th = 'px-4 py-3 text-left text-xs font-semibold tracking-[0.1em] text-muted uppercase'
+const th =
+  'px-4 py-3 text-left text-xs font-semibold tracking-[0.1em] text-muted uppercase'
 const td = 'px-4 py-3.5 align-middle'
 
 function RecentOrders({ stats }: { stats: Resource<AdminStats> }) {
@@ -311,7 +321,10 @@ function RecentOrders({ stats }: { stats: Resource<AdminStats> }) {
                   <th scope="col" className={cx(th, 'hidden md:table-cell')}>
                     Buyer
                   </th>
-                  <th scope="col" className={cx(th, 'hidden text-right sm:table-cell')}>
+                  <th
+                    scope="col"
+                    className={cx(th, 'hidden text-right sm:table-cell')}
+                  >
                     Amount
                   </th>
                   <th scope="col" className={cx(th, 'text-right')}>
@@ -322,7 +335,12 @@ function RecentOrders({ stats }: { stats: Resource<AdminStats> }) {
               <tbody className="divide-y divide-rule">
                 {stats.data.recentOrders.map((o) => (
                   <tr key={o.id}>
-                    <td className={cx(td, 'whitespace-nowrap text-muted tabular-nums')}>
+                    <td
+                      className={cx(
+                        td,
+                        'whitespace-nowrap text-muted tabular-nums',
+                      )}
+                    >
                       {formatDateTime(o.createdAt)}
                     </td>
                     <td className={cx(td, 'font-medium')}>
@@ -331,10 +349,20 @@ function RecentOrders({ stats }: { stats: Resource<AdminStats> }) {
                         {o.email}
                       </span>
                     </td>
-                    <td className={cx(td, 'hidden max-w-56 truncate md:table-cell')}>
+                    <td
+                      className={cx(
+                        td,
+                        'hidden max-w-56 truncate md:table-cell',
+                      )}
+                    >
                       {o.email}
                     </td>
-                    <td className={cx(td, 'hidden text-right tabular-nums sm:table-cell')}>
+                    <td
+                      className={cx(
+                        td,
+                        'hidden text-right tabular-nums sm:table-cell',
+                      )}
+                    >
                       {formatIdr(o.amountIdr)}
                     </td>
                     <td className={cx(td, 'text-right')}>
@@ -374,13 +402,17 @@ function ProductsSection({
     for (const p of all) c[p.status]++
     return c
   }, [all])
-  const visible = filter === 'all' ? all : all.filter((p) => p.status === filter)
+  const visible =
+    filter === 'all' ? all : all.filter((p) => p.status === filter)
   const filters: StatusFilter[] = ['all', ...PRODUCT_STATUSES]
 
   return (
     <section aria-labelledby="products-title" className="mt-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="products-title" className="text-2xl font-semibold tracking-tight">
+        <h2
+          id="products-title"
+          className="text-2xl font-semibold tracking-tight"
+        >
           Products
         </h2>
         <Button
@@ -468,10 +500,16 @@ function ProductsSection({
                   <th scope="col" className={cx(th, 'hidden md:table-cell')}>
                     Format
                   </th>
-                  <th scope="col" className={cx(th, 'hidden text-right sm:table-cell')}>
+                  <th
+                    scope="col"
+                    className={cx(th, 'hidden text-right sm:table-cell')}
+                  >
                     Price
                   </th>
-                  <th scope="col" className={cx(th, 'hidden text-right lg:table-cell')}>
+                  <th
+                    scope="col"
+                    className={cx(th, 'hidden text-right lg:table-cell')}
+                  >
                     Sales
                   </th>
                   <th scope="col" className={th}>
@@ -494,13 +532,25 @@ function ProductsSection({
                     <td className={cx(td, 'hidden md:table-cell')}>
                       <span className="flex items-center gap-2">
                         <KindBadge kind={p.kind} />
-                        <span className="text-muted">{categoryLabel(p.category)}</span>
+                        <span className="text-muted">
+                          {categoryLabel(p.category)}
+                        </span>
                       </span>
                     </td>
-                    <td className={cx(td, 'hidden text-right tabular-nums sm:table-cell')}>
+                    <td
+                      className={cx(
+                        td,
+                        'hidden text-right tabular-nums sm:table-cell',
+                      )}
+                    >
                       {formatIdr(p.priceIdr)}
                     </td>
-                    <td className={cx(td, 'hidden text-right tabular-nums lg:table-cell')}>
+                    <td
+                      className={cx(
+                        td,
+                        'hidden text-right tabular-nums lg:table-cell',
+                      )}
+                    >
                       {formatCount(p.sales)}
                     </td>
                     <td className={td}>
@@ -513,14 +563,21 @@ function ProductsSection({
                             to={`/p/${p.slug}`}
                             className="grid size-9 place-items-center rounded-full hover:bg-paper-sunk"
                           >
-                            <ExternalLink aria-hidden="true" className="size-4" />
-                            <span className="sr-only">View {p.title} in the shop</span>
+                            <ExternalLink
+                              aria-hidden="true"
+                              className="size-4"
+                            />
+                            <span className="sr-only">
+                              View {p.title} in the shop
+                            </span>
                           </Link>
                         )}
                         <Button
                           size="sm"
                           variant="outline"
-                          icon={<Pencil aria-hidden="true" className="size-3.5" />}
+                          icon={
+                            <Pencil aria-hidden="true" className="size-3.5" />
+                          }
                           onClick={() => onEdit(p.id)}
                         >
                           Edit
@@ -639,7 +696,9 @@ function FileManager({
               <span className="flex min-w-0 items-center gap-3">
                 <Archive aria-hidden="true" className="size-4 shrink-0" />
                 <span className="min-w-0">
-                  <span className="block truncate font-medium">{f.fileName}</span>
+                  <span className="block truncate font-medium">
+                    {f.fileName}
+                  </span>
                   <span className="block text-xs text-muted tabular-nums">
                     {formatBytes(f.sizeBytes)}
                   </span>
@@ -656,7 +715,11 @@ function FileManager({
                   >
                     Delete
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setConfirmId(null)}>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setConfirmId(null)}
+                  >
                     Keep
                   </Button>
                 </span>
@@ -871,8 +934,17 @@ function ProductEditor({
   })()
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-      <Field label="Title" error={errors.title} hint={<Counter value={draft.title} max={LIMITS.title} />}>
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-6"
+    >
+      <Field
+        label="Title"
+        error={errors.title}
+        hint={<Counter value={draft.title} max={LIMITS.title} />}
+      >
         {(c) => (
           <Input
             {...c}
@@ -1095,7 +1167,11 @@ function ProductEditor({
           <Button variant="ghost" onClick={onCancel}>
             {dirty ? 'Cancel' : 'Close'}
           </Button>
-          <Button type="submit" loading={saving} disabled={!dirty && productId !== null}>
+          <Button
+            type="submit"
+            loading={saving}
+            disabled={!dirty && productId !== null}
+          >
             {productId ? 'Save changes' : 'Create product'}
           </Button>
         </div>
@@ -1107,7 +1183,11 @@ function ProductEditor({
 
 /* Page */
 
-type EditorSession = { key: number; productId: string | null; initial: AdminProduct | null }
+type EditorSession = {
+  key: number
+  productId: string | null
+  initial: AdminProduct | null
+}
 
 function AdminDashboard() {
   const stats = useResource('admin:stats', (signal) => api.admin.stats(signal))

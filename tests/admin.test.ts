@@ -13,7 +13,9 @@ const draft = {
 describe('admin', () => {
   it('is closed to buyers', async () => {
     const buyer = await signedInUser()
-    const res = await call('/api/admin/products', { headers: { cookie: buyer.cookie } })
+    const res = await call('/api/admin/products', {
+      headers: { cookie: buyer.cookie },
+    })
     expect(res.status).toBe(403)
   })
 
@@ -37,7 +39,11 @@ describe('admin', () => {
     const ok = await call(`/api/admin/products/${id}`, {
       method: 'PUT',
       headers: { cookie: owner.cookie },
-      body: { ...draft, status: 'published', promptBody: 'Write a story about...' },
+      body: {
+        ...draft,
+        status: 'published',
+        promptBody: 'Write a story about...',
+      },
     })
     expect(ok.status).toBe(200)
 

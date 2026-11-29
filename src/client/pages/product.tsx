@@ -1,6 +1,6 @@
 import {
-  ArrowRight,
   Archive,
+  ArrowRight,
   ChevronRight,
   CircleCheck,
   Clock,
@@ -10,12 +10,7 @@ import {
 import { type FormEvent, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { KindBadge } from '../components/kind-badge'
-import {
-  ApiError,
-  api,
-  errorMessage,
-  type ProductDetail,
-} from '../lib/api'
+import { ApiError, api, errorMessage, type ProductDetail } from '../lib/api'
 import { useSession } from '../lib/auth'
 import { categoryLabel, KIND_DELIVERY } from '../lib/catalog'
 import { formatBytes, formatIdr, pluralize } from '../lib/format'
@@ -188,7 +183,9 @@ function BuyPanel({
               size="lg"
               className="w-full"
               loading={buying}
-              disabled={status === 'loading' || (Boolean(user) && !ownershipKnown)}
+              disabled={
+                status === 'loading' || (Boolean(user) && !ownershipKnown)
+              }
             >
               {buying ? 'Opening checkout…' : `Buy for ${price}`}
             </Button>
@@ -234,7 +231,9 @@ function LockedPreview({
       </h2>
       <div className="mt-4 overflow-hidden rounded-panel border border-ink bg-ink text-paper">
         <div className="flex items-center justify-between gap-3 border-b border-paper/15 px-5 py-3 font-mono text-xs text-paper/70">
-          <span>{product.kind === 'pack' ? 'pack/start-here.txt' : 'prompt.txt'}</span>
+          <span>
+            {product.kind === 'pack' ? 'pack/start-here.txt' : 'prompt.txt'}
+          </span>
           <span>Opening lines</span>
         </div>
         {product.previewText ? (
@@ -363,9 +362,7 @@ export function ProductPage() {
   }
 
   const p = product.data
-  const owned = Boolean(
-    library.data?.some((item) => item.productId === p.id),
-  )
+  const owned = Boolean(library.data?.some((item) => item.productId === p.id))
   // Signed out: nothing to check. Signed in: wait for the library (or give up on error).
   const ownershipKnown =
     !user || library.status === 'success' || library.status === 'error'
@@ -431,7 +428,10 @@ export function ProductPage() {
           <PackContents product={p} />
         </div>
 
-        <aside aria-label="Purchase" className="lg:sticky lg:top-24 lg:self-start">
+        <aside
+          aria-label="Purchase"
+          className="lg:sticky lg:top-24 lg:self-start"
+        >
           <BuyPanel product={p} owned={owned} ownershipKnown={ownershipKnown} />
         </aside>
       </div>

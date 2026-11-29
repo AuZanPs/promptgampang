@@ -36,7 +36,9 @@ export const CATEGORIES: readonly CategoryInfo[] = [
   },
 ]
 
-export function isCategory(value: string | null | undefined): value is Category {
+export function isCategory(
+  value: string | null | undefined,
+): value is Category {
   return CATEGORY_IDS.some((id) => id === value)
 }
 

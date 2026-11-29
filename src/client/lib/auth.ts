@@ -47,7 +47,10 @@ function toResult(error: BetterAuthError): AuthResult {
 }
 
 /** Only same-site paths, so ?next can never send someone off the shop. */
-export function safeNext(raw: string | null | undefined, fallback = '/library') {
+export function safeNext(
+  raw: string | null | undefined,
+  fallback = '/library',
+) {
   if (!raw) return fallback
   if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) {
     return fallback

@@ -85,18 +85,15 @@ export function BrowsePage() {
   }
 
   const query = urlQuery.trim()
-  const products = useResource(
-    `browse:${category ?? ''}:${query}`,
-    (signal) =>
-      api.products(
-        { category: category ?? undefined, q: query || undefined },
-        signal,
-      ),
+  const products = useResource(`browse:${category ?? ''}:${query}`, (signal) =>
+    api.products(
+      { category: category ?? undefined, q: query || undefined },
+      signal,
+    ),
   )
 
   const visible = useMemo(
-    () =>
-      (products.data ?? []).filter((p) => (kind ? p.kind === kind : true)),
+    () => (products.data ?? []).filter((p) => (kind ? p.kind === kind : true)),
     [products.data, kind],
   )
 
@@ -119,14 +116,13 @@ export function BrowsePage() {
             ) : (
               <>
                 Every prompt,{' '}
-                <span className="font-serif font-normal italic">
-                  one shelf
-                </span>
+                <span className="font-serif font-normal italic">one shelf</span>
               </>
             )}
           </h1>
         </div>
 
+        {/* biome-ignore lint/a11y/useSemanticElements: role on the form keeps support in older browsers */}
         <form
           role="search"
           className="w-full lg:max-w-md"

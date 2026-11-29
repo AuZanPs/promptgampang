@@ -194,9 +194,7 @@ export const purchases = sqliteTable(
       .notNull()
       .default(now),
   },
-  (t) => [
-    uniqueIndex('purchases_user_product_uq').on(t.userId, t.productId),
-  ],
+  (t) => [uniqueIndex('purchases_user_product_uq').on(t.userId, t.productId)],
 )
 
 // Idempotency and audit log: Mayar may deliver the same webhook more than once.

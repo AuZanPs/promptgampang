@@ -16,7 +16,11 @@ export const db = () => getDb(env.DB)
 
 export function call(
   path: string,
-  init: { method?: string; headers?: Record<string, string>; body?: unknown } = {},
+  init: {
+    method?: string
+    headers?: Record<string, string>
+    body?: unknown
+  } = {},
 ) {
   const headers: Record<string, string> = { origin: ORIGIN, ...init.headers }
   let body: BodyInit | undefined
@@ -39,7 +43,9 @@ const uid = (p: string) => `${p}-${Date.now().toString(36)}-${++seq}`
 export async function signedInUser(email = `${uid('buyer')}@shop.test`) {
   const id = uid('user')
   const token = uid('token')
-  await db().insert(user).values({ id, name: 'Test Buyer', email, emailVerified: true })
+  await db()
+    .insert(user)
+    .values({ id, name: 'Test Buyer', email, emailVerified: true })
   await db()
     .insert(session)
     .values({
@@ -65,7 +71,11 @@ async function signCookie(value: string, secret: string) {
     false,
     ['sign'],
   )
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value))
+  const sig = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode(value),
+  )
   return btoa(String.fromCharCode(...new Uint8Array(sig)))
 }
 
@@ -102,7 +112,9 @@ export async function packFile(productId: string) {
 }
 
 export async function grant(userId: string, productId: string) {
-  await db().insert(purchases).values({ id: uid('purchase'), userId, productId })
+  await db()
+    .insert(purchases)
+    .values({ id: uid('purchase'), userId, productId })
 }
 
 export async function pendingOrder(

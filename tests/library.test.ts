@@ -9,9 +9,13 @@ describe('library and downloads', () => {
     const other = await signedInUser()
     const productId = await product()
     await grant(buyer.id, productId)
-    const mine = await call('/api/library', { headers: { cookie: buyer.cookie } })
+    const mine = await call('/api/library', {
+      headers: { cookie: buyer.cookie },
+    })
     expect(await mine.text()).toContain('SECRET PROMPT BODY')
-    const theirs = await call('/api/library', { headers: { cookie: other.cookie } })
+    const theirs = await call('/api/library', {
+      headers: { cookie: other.cookie },
+    })
     expect(await theirs.text()).not.toContain('SECRET PROMPT BODY')
   })
 

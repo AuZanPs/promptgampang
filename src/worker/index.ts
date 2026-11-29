@@ -20,6 +20,15 @@ const app = new Hono<AppBindings>()
 app.use(secureHeaders())
 // Same-origin storefront: refuse cross-site form posts to the API.
 app.use('/api/*', csrf({ origin: (origin, c) => origin === c.env.APP_URL }))
+// The csrf middleware only checks form posts, so also refuse JSON writes sent from another site.
+app.use('/api/*', async (c, next) => {
+  const origin = c.req.header('origin')
+  const unsafe = !['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)
+  if (unsafe && origin && origin !== c.env.APP_URL) {
+    return c.json({ error: 'forbidden' }, 403)
+  }
+  return next()
+})
 app.use('/api/*', async (c, next) => {
   // Zip uploads stream past this limit on their own route.
   if (c.req.method === 'PUT' && c.req.path.endsWith('/files')) return next()
@@ -65,7 +74,9 @@ export default {
     await getDb(env.DB)
       .update(orders)
       .set({ status: 'expired' })
-      .where(and(eq(orders.status, 'pending'), lt(orders.expiresAt, new Date())))
+      .where(
+        and(eq(orders.status, 'pending'), lt(orders.expiresAt, new Date())),
+      )
   },
 } satisfies ExportedHandler<Env>
 

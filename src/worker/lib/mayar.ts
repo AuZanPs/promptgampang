@@ -31,11 +31,11 @@ const transactionDetail = z.object({
 export type MayarTransaction = z.infer<typeof transactionDetail>
 
 export class MayarError extends Error {
-  constructor(
-    message: string,
-    readonly statusCode: number,
-  ) {
+  readonly statusCode: number
+
+  constructor(message: string, statusCode: number) {
     super(message)
+    this.statusCode = statusCode
     this.name = 'MayarError'
   }
 }
@@ -65,7 +65,10 @@ async function call<T extends z.ZodType>(
   const json = await res.json().catch(() => null)
   const parsed = envelope(schema).safeParse(json)
   if (!parsed.success) {
-    throw new MayarError(`Unexpected Mayar response (${res.status})`, res.status)
+    throw new MayarError(
+      `Unexpected Mayar response (${res.status})`,
+      res.status,
+    )
   }
   const body = parsed.data
   if (body.statusCode !== 200 || body.data === undefined) {

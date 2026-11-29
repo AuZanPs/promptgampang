@@ -14,7 +14,9 @@ export const phoneSchema = z
   .string()
   .trim()
   .transform((v) => v.replace(/[\s-]/g, ''))
-  .pipe(z.string().regex(/^(\+62|62|0)8\d{7,12}$/, 'an Indonesian mobile number'))
+  .pipe(
+    z.string().regex(/^(\+62|62|0)8\d{7,12}$/, 'an Indonesian mobile number'),
+  )
 
 const body = z.object({
   productId: z.string().min(1).max(64),
